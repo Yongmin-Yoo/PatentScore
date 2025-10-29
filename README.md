@@ -73,12 +73,11 @@ PatentScore = Σ (wᵢ × Mᵢ)
 
 ```bash
 .
-├── data/                # Claim pairs + expert annotations
-├── metrics/             # 7 evaluation components
-├── scripts/             # Evaluation & ablation scripts
-└── results/             # Benchmark outputs
-
----
+├── 📁 data/                # Claim pairs + expert annotations
+├── 📁 metrics/             # 7 evaluation components
+├── 📁 scripts/             # Evaluation & ablation scripts
+└── 📁 results/             # Benchmark outputs
+```
 
 ## 🔬 Citation
 
