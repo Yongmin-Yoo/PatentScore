@@ -71,11 +71,10 @@ PatentScore = Σ (wᵢ × Mᵢ)
 
 ## 📦 Repository Structure
 .
-├── data/ # Claim pairs + expert annotations
-├── metrics/ # 7 evaluation components
-├── scripts/ # Evaluation & ablation scripts
-└── results/ # Benchmark outputs
-
+├── data/                # Claim pairs + expert annotations
+├── metrics/             # 7 evaluation components
+├── scripts/             # Evaluation & ablation scripts
+└── results/             # Benchmark outputs
 
 ---
 
