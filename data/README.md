@@ -2,15 +2,17 @@
 
 # PatentScore Benchmark Dataset
 
-[![Claims](https://img.shields.io/badge/Claims-400%20Claim%201-1F4E79?style=for-the-badge)](PatentScore.csv)
-[![Experts](https://img.shields.io/badge/Annotators-3%20Domain%20Experts-2EA44F?style=for-the-badge)](PatentScore.csv)
+[![EMNLP 2025](https://img.shields.io/badge/EMNLP%202025-Main%20Conference-1F4E79?style=for-the-badge)](https://aclanthology.org/2025.emnlp-main.1564/)
+[![Claims](https://img.shields.io/badge/Claims-400%20Claim%201-2EA44F?style=for-the-badge)](PatentScore.csv)
+[![Experts](https://img.shields.io/badge/Annotators-3%20Domain%20Experts-3776AB?style=for-the-badge)](PatentScore.csv)
 [![Source](https://img.shields.io/badge/Source-HUPD%20%282016--2017%29-6F42C1?style=for-the-badge)](https://arxiv.org/abs/2207.04043)
 
 <br>
 
 Expert-annotated benchmark dataset released with
-**"PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"**
-(*EMNLP 2025 Main*, pp. 30727–30746).
+[**"PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"**](https://aclanthology.org/2025.emnlp-main.1564/)
+([PDF](https://aclanthology.org/2025.emnlp-main.1564.pdf) · [arXiv](https://arxiv.org/abs/2505.19345)),
+published in *EMNLP 2025 Main Conference* (pp. 30727–30746).
 
 </div>
 

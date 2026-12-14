@@ -2,25 +2,33 @@
 
 # PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims
 
+**Accepted to EMNLP 2025 (Main Conference)**<br>
+<sub>[Yongmin Yoo](https://yongmin-yoo.github.io/), Qiongkai Xu, Longbing Cao &nbsp;·&nbsp; Frontier AI Research Centre, Macquarie University</sub>
+
+<br>
+
 [![EMNLP 2025](https://img.shields.io/badge/EMNLP%202025-Main%20Conference-1F4E79?style=for-the-badge)](https://aclanthology.org/2025.emnlp-main.1564/)
+[![PDF](https://img.shields.io/badge/Paper-PDF-2EA44F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://aclanthology.org/2025.emnlp-main.1564.pdf)
 [![arXiv](https://img.shields.io/badge/arXiv-2505.19345-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2505.19345)
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![DOI](https://img.shields.io/badge/DOI-10.18653%2Fv1%2F2025.emnlp--main.1564-6F42C1?style=for-the-badge)](https://doi.org/10.18653/v1/2025.emnlp-main.1564)
 [![License](https://img.shields.io/badge/License-MIT-555555?style=for-the-badge)](LICENSE)
 
 <br>
 
-**PatentScore** is a multi-dimensional evaluation framework and expert-annotated
-benchmark for LLM-generated patent claims (*EMNLP 2025 Main*, pp. 30727–30746).
-It decomposes Claim 1 quality into **structural**, **legal**, and **semantic**
-dimensions grounded in WIPO and USPTO MPEP drafting standards.
+**PatentScore** is the official implementation and expert-annotated benchmark
+for *"PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"*,
+published in the *Proceedings of the 2025 Conference on Empirical Methods in
+Natural Language Processing (EMNLP 2025 Main)*, pp. 30727–30746.
 
-Unlike conventional NLG metrics that rely on surface lexical overlap or generic
-embedding similarity, PatentScore aligns closely with domain expert judgments
-across legal clarity, antecedent basis, structural compliance, and claim scope.
+It decomposes Claim 1 evaluation into **structural**, **legal**, and **semantic**
+dimensions grounded in WIPO and USPTO MPEP drafting standards, aligning closely
+with domain expert judgments where conventional NLG metrics fail.
 
 <br>
 
-[**Paper (ACL Anthology)**](https://aclanthology.org/2025.emnlp-main.1564/)
+[**ACL Anthology**](https://aclanthology.org/2025.emnlp-main.1564/)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**Official PDF**](https://aclanthology.org/2025.emnlp-main.1564.pdf)
 &nbsp;&nbsp;•&nbsp;&nbsp;
 [**arXiv**](https://arxiv.org/abs/2505.19345)
 &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -29,8 +37,6 @@ across legal clarity, antecedent basis, structural compliance, and claim scope.
 [**Quick Start**](#quick-start)
 &nbsp;&nbsp;•&nbsp;&nbsp;
 [**Citation**](#citation)
-&nbsp;&nbsp;•&nbsp;&nbsp;
-[**License**](LICENSE)
 
 </div>
 
@@ -374,6 +380,25 @@ mind when deploying or extending the framework:
 
 ---
 
+## Paper
+
+This repository hosts the official implementation, Appendix A/B prompts, and
+expert-annotated benchmark dataset for:
+
+> **PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims**<br>
+> [Yongmin Yoo](https://yongmin-yoo.github.io/), Qiongkai Xu, and Longbing Cao<br>
+> *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP 2025 Main Conference)*, Suzhou, China, November 4–9, 2025, pp. 30727–30746.
+
+| Resource | Link |
+|:--|:--|
+| **ACL Anthology** | [aclanthology.org/2025.emnlp-main.1564](https://aclanthology.org/2025.emnlp-main.1564/) |
+| **Official PDF** | [aclanthology.org/2025.emnlp-main.1564.pdf](https://aclanthology.org/2025.emnlp-main.1564.pdf) |
+| **DOI** | [10.18653/v1/2025.emnlp-main.1564](https://doi.org/10.18653/v1/2025.emnlp-main.1564) |
+| **arXiv Preprint** | [arxiv.org/abs/2505.19345](https://arxiv.org/abs/2505.19345) ([PDF](https://arxiv.org/pdf/2505.19345)) |
+| **BibTeX File** | [aclanthology.org/2025.emnlp-main.1564.bib](https://aclanthology.org/2025.emnlp-main.1564.bib) |
+
+---
+
 ## Citation
 
 If you use PatentScore or the expert-annotated benchmark in your research,
@@ -419,6 +444,8 @@ LP230201022, DP240102050, and LE240100131.
 **PatentScore · Multi-dimensional evaluation for LLM-generated patent claims**
 
 [ACL Anthology](https://aclanthology.org/2025.emnlp-main.1564/)
+&nbsp;•&nbsp;
+[PDF](https://aclanthology.org/2025.emnlp-main.1564.pdf)
 &nbsp;•&nbsp;
 [arXiv](https://arxiv.org/abs/2505.19345)
 &nbsp;•&nbsp;
