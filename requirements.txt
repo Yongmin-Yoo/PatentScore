@@ -1,0 +1,18 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+tqdm>=4.65.0
+
+# Primary LLM evaluator backend (OpenAI GPT-4o-mini)
+openai>=1.40.0
+
+# Semantic dimension (M_BS: BERTScore) and NLG baselines
+bert-score>=0.3.12
+nltk>=3.8.0
+rouge-score>=0.1.2
+scikit-learn>=1.3.0
+
+# Optional additional LLM backends
+# anthropic>=0.34.0
+# google-genai>=0.3.0

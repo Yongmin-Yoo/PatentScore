@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patentscore"
+version = "1.0.0"
+description = "Multi-dimensional Evaluation of LLM-Generated Patent Claims (EMNLP 2025)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Yongmin Yoo", email = "yooyongmin91@gmail.com" },
+    { name = "Qiongkai Xu", email = "qiongkai.xu@mq.edu.au" },
+    { name = "Longbing Cao", email = "longbing.cao@mq.edu.au" },
+]
+keywords = [
+    "patent",
+    "patent-claims",
+    "nlg-evaluation",
+    "llm-evaluation",
+    "legal-nlp",
+    "emnlp-2025",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40.0"]
+anthropic = ["anthropic>=0.34.0"]
+gemini = ["google-genai>=0.3.0"]
+semantic = ["bert-score>=0.3.12", "torch>=2.0.0"]
+baselines = [
+    "bert-score>=0.3.12",
+    "nltk>=3.8.0",
+    "rouge-score>=0.1.2",
+    "scikit-learn>=1.3.0",
+]
+all = [
+    "openai>=1.40.0",
+    "anthropic>=0.34.0",
+    "google-genai>=0.3.0",
+    "bert-score>=0.3.12",
+    "nltk>=3.8.0",
+    "rouge-score>=0.1.2",
+    "scikit-learn>=1.3.0",
+]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+patentscore = "patentscore.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Yongmin-Yoo/PatentScore"
+Paper = "https://aclanthology.org/2025.emnlp-main.1564/"
+arXiv = "https://arxiv.org/abs/2505.19345"
+
+[tool.setuptools.packages.find]
+include = ["patentscore*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
