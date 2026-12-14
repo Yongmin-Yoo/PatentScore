@@ -11,7 +11,7 @@
 
 Expert-annotated benchmark dataset released with
 [**"PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"**](https://aclanthology.org/2025.emnlp-main.1564/)
-([PDF](https://aclanthology.org/2025.emnlp-main.1564.pdf) · [arXiv](https://arxiv.org/abs/2505.19345)),
+([Official PDF](https://aclanthology.org/2025.emnlp-main.1564.pdf)),
 published in *EMNLP 2025 Main Conference* (pp. 30727–30746).
 
 </div>

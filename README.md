@@ -9,7 +9,6 @@
 
 [![EMNLP 2025](https://img.shields.io/badge/EMNLP%202025-Main%20Conference-1F4E79?style=for-the-badge)](https://aclanthology.org/2025.emnlp-main.1564/)
 [![PDF](https://img.shields.io/badge/Paper-PDF-2EA44F?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://aclanthology.org/2025.emnlp-main.1564.pdf)
-[![arXiv](https://img.shields.io/badge/arXiv-2505.19345-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2505.19345)
 [![DOI](https://img.shields.io/badge/DOI-10.18653%2Fv1%2F2025.emnlp--main.1564-6F42C1?style=for-the-badge)](https://doi.org/10.18653/v1/2025.emnlp-main.1564)
 [![License](https://img.shields.io/badge/License-MIT-555555?style=for-the-badge)](LICENSE)
 
@@ -29,8 +28,6 @@ with domain expert judgments where conventional NLG metrics fail.
 [**ACL Anthology**](https://aclanthology.org/2025.emnlp-main.1564/)
 &nbsp;&nbsp;•&nbsp;&nbsp;
 [**Official PDF**](https://aclanthology.org/2025.emnlp-main.1564.pdf)
-&nbsp;&nbsp;•&nbsp;&nbsp;
-[**arXiv**](https://arxiv.org/abs/2505.19345)
 &nbsp;&nbsp;•&nbsp;&nbsp;
 [**Dataset Card**](data/README.md)
 &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -394,7 +391,6 @@ expert-annotated benchmark dataset for:
 | **ACL Anthology** | [aclanthology.org/2025.emnlp-main.1564](https://aclanthology.org/2025.emnlp-main.1564/) |
 | **Official PDF** | [aclanthology.org/2025.emnlp-main.1564.pdf](https://aclanthology.org/2025.emnlp-main.1564.pdf) |
 | **DOI** | [10.18653/v1/2025.emnlp-main.1564](https://doi.org/10.18653/v1/2025.emnlp-main.1564) |
-| **arXiv Preprint** | [arxiv.org/abs/2505.19345](https://arxiv.org/abs/2505.19345) ([PDF](https://arxiv.org/pdf/2505.19345)) |
 | **BibTeX File** | [aclanthology.org/2025.emnlp-main.1564.bib](https://aclanthology.org/2025.emnlp-main.1564.bib) |
 
 ---
@@ -446,8 +442,6 @@ LP230201022, DP240102050, and LE240100131.
 [ACL Anthology](https://aclanthology.org/2025.emnlp-main.1564/)
 &nbsp;•&nbsp;
 [PDF](https://aclanthology.org/2025.emnlp-main.1564.pdf)
-&nbsp;•&nbsp;
-[arXiv](https://arxiv.org/abs/2505.19345)
 &nbsp;•&nbsp;
 [Dataset Card](data/README.md)
 &nbsp;•&nbsp;
