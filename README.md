@@ -1,54 +1,148 @@
+<div align="center">
+
 # PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims
 
-[![EMNLP 2025](https://img.shields.io/badge/EMNLP%202025-Main%20Conference-1f4e79)](https://aclanthology.org/2025.emnlp-main.1564/)
-[![arXiv](https://img.shields.io/badge/arXiv-2505.19345-b31b1b.svg)](https://arxiv.org/abs/2505.19345)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776ab.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![EMNLP 2025](https://img.shields.io/badge/EMNLP%202025-Main%20Conference-1F4E79?style=for-the-badge)](https://aclanthology.org/2025.emnlp-main.1564/)
+[![arXiv](https://img.shields.io/badge/arXiv-2505.19345-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2505.19345)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![License](https://img.shields.io/badge/License-MIT-555555?style=for-the-badge)](LICENSE)
 
-Official implementation and benchmark dataset for **"PatentScore: Multi-dimensional Evaluation of LLM-Generated Patent Claims"** by [Yongmin Yoo](https://yongmin-yoo.github.io/), Qiongkai Xu, and Longbing Cao (*Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, Main Conference, pp. 30727–30746).
+<br>
 
-## Overview
+**PatentScore** is a multi-dimensional evaluation framework and expert-annotated
+benchmark for LLM-generated patent claims (*EMNLP 2025 Main*, pp. 30727–30746).
+It decomposes Claim 1 quality into **structural**, **legal**, and **semantic**
+dimensions grounded in WIPO and USPTO MPEP drafting standards.
 
-Patent claims act simultaneously as technical specifications and legally binding definitions of intellectual property boundaries. Conventional natural language generation (NLG) metrics such as BLEU, ROUGE-L, and BERTScore measure surface lexical overlap or contextual similarity, and consequently exhibit weak or negative correlation with domain expert judgments on patent claims.
+Unlike conventional NLG metrics that rely on surface lexical overlap or generic
+embedding similarity, PatentScore aligns closely with domain expert judgments
+across legal clarity, antecedent basis, structural compliance, and claim scope.
 
-**PatentScore** is a model-agnostic, multi-dimensional evaluation framework grounded in the WIPO Patent Drafting Manual and the USPTO Manual of Patent Examining Procedure (MPEP). It decomposes Claim 1 evaluation into seven component metrics spanning **structural**, **legal**, and **semantic** dimensions, averages ten independent Chain-of-Thought LLM assessments per structural and legal component to stabilize scoring, and aggregates all components using ablation-derived empirical weights.
+<br>
 
-## Evaluation Framework
+[**Paper (ACL Anthology)**](https://aclanthology.org/2025.emnlp-main.1564/)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**arXiv**](https://arxiv.org/abs/2505.19345)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**Dataset Card**](data/README.md)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**Quick Start**](#quick-start)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**Citation**](#citation)
+&nbsp;&nbsp;•&nbsp;&nbsp;
+[**License**](LICENSE)
 
-### Dimensions and Component Metrics
+</div>
 
-| Dimension | Code | Component | Evaluation Focus | Prompt / Method | Weight ($w_i$) |
-| :--- | :--- | :--- | :--- | :--- | ---: |
-| Structural | $M_{CS}$ | Claim Structure | Preamble, transitional phrase, body elements, and functional linkages | Appendix A.1.1 | `0.166` |
-| Structural | $M_{CP}$ | Claim Punctuation | Colon after transition, semicolons, conjunction placement, terminal period | Appendix A.1.2 | `0.171` |
-| Structural | $M_{AB}$ | Antecedent Basis | Indefinite first mention (`a`/`an`) and definite subsequent reference (`the`/`said`) | Appendix A.1.4 | `0.167` |
-| Legal | $M_{ER}$ | Element Referencing | Uniform terminology and unambiguous element cross-referencing | Appendix A.1.3 | `0.163` |
-| Legal | $M_{VU}$ | Validity & Uniqueness | Technical feature specificity, differentiation, and non-contradiction | Appendix A.1.5 | `0.159` |
-| Legal | $M_{AS}$ | Ambiguous Scope | Explicit protection boundaries without vague or overly broad wording | Appendix A.1.6 | `0.173` |
-| Semantic | $M_{BS}$ | Semantic Similarity | BERTScore F1 between candidate and reference claim, rescaled to $[1, 5]$ | Section 3.1(c) | `0.001` |
+---
 
-### Score Rescaling and Aggregation
+## Why PatentScore?
 
-Each structural and legal component is scored on a $[1, 5]$ Likert scale using ten independent LLM runs averaged to reduce output variance. The semantic component $M_{BS}$ maps raw BERTScore F1 values from $[0, 1]$ to $[1, 5]$ via $M_{BS} = 1 + 4 \cdot \text{BERTScore}_{F1}$.
+Patent claims function simultaneously as technical specifications and legally
+binding boundaries of intellectual property rights. Standard NLG metrics such
+as BLEU, ROUGE-L, and BERTScore exhibit negative correlation with human patent
+experts because they miss antecedent errors, malformed claim structure, and
+overbroad legal scope.
 
-Component weights are derived via leave-one-component-out ablation relative to the equal-weight baseline (Section 3.4, Equations 1–2), where $\Delta r_i = r_{\text{full}} - r_i$ and $\Delta \text{MAE}_i = \text{MAE}_i - \text{MAE}_{\text{full}}$:
+<table>
+<tr>
+<td width="25%" align="center">
+<strong>Structural precision</strong><br>
+<sub>Claim structure, punctuation, and antecedent basis per WIPO/USPTO rules</sub>
+</td>
+<td width="25%" align="center">
+<strong>Legal soundness</strong><br>
+<sub>Element referencing, technical uniqueness, and scope ambiguity checks</sub>
+</td>
+<td width="25%" align="center">
+<strong>Multi-run stability</strong><br>
+<sub>Ten independent CoT evaluations averaged per component metric</sub>
+</td>
+<td width="25%" align="center">
+<strong>Model-agnostic</strong><br>
+<sub>Validated across GPT-4o-mini, Claude-3.5-Haiku, and Gemini-1.5-Flash</sub>
+</td>
+</tr>
+</table>
 
-$$w_i = \frac{\Delta r_i + \Delta \text{MAE}_i}{\sum_{j=1}^{7} (\Delta r_j + \Delta \text{MAE}_j)}$$
+> [!IMPORTANT]
+> The released benchmark [`data/PatentScore.csv`](data/PatentScore.csv) contains
+> 400 LLM-generated Claim 1 texts with blind ratings from three domain experts
+> (without the original HUPD reference claims). Evaluating it directly runs in
+> reference-free mode across the six structural and legal metrics
+> ($w_{\text{struct+legal}} = 0.999 \to 1.000$). Supply `--reference-col` with
+> gold claims to include the semantic component $M_{BS}$ ($w = 0.001$) and
+> reference-based NLG baselines.
 
-Using the empirical weights from Equation (4), the composite PatentScore is computed as:
+---
+
+## Evaluation framework
+
+PatentScore operationalizes patent claim quality through seven independent
+component metrics across three dimensions, combining dedicated 5-step
+Chain-of-Thought prompts (Appendices A.1.1–A.1.6) with linearly rescaled
+BERTScore ($M_{BS} = 1 + 4 \cdot \text{BERTScore}_{F1} \in [1, 5]$).
+
+| Dimension | Code | Component | Evaluation focus | Reference | Weight ($w_i$) |
+|:--|:--|:--|:--|:--|--:|
+| **Structural** | $M_{CS}$ | Claim Structure | Preamble, transitional phrase, body elements, and functional linkages | Appendix A.1.1 | `0.166` |
+| **Structural** | $M_{CP}$ | Claim Punctuation | Colon after transition, semicolons, conjunction placement, terminal period | Appendix A.1.2 | `0.171` |
+| **Structural** | $M_{AB}$ | Antecedent Basis | Indefinite first mention (`a`/`an`) and definite subsequent reference (`the`/`said`) | Appendix A.1.4 | `0.167` |
+| **Legal** | $M_{ER}$ | Element Referencing | Uniform component terminology and unambiguous cross-referencing | Appendix A.1.3 | `0.163` |
+| **Legal** | $M_{VU}$ | Validity & Uniqueness | Technical feature differentiation without contradictions or repetition | Appendix A.1.5 | `0.159` |
+| **Legal** | $M_{AS}$ | Ambiguous Scope | Explicit protection boundaries without vague or overbroad phrasing | Appendix A.1.6 | `0.173` |
+| **Semantic** | $M_{BS}$ | Semantic Similarity | Contextual BERTScore F1 linearly rescaled from $[0, 1]$ to $[1, 5]$ | Section 3.1(c) | `0.001` |
+
+### Ablation-derived weighting and score integration
+
+Component weights reflect each metric's empirical contribution measured via
+leave-one-component-out ablation relative to the equal-weight baseline
+(Section 3.4, Equations 1–2), where $\Delta r_i = r_{\text{full}} - r_i$ and
+$\Delta \text{MAE}_i = \text{MAE}_i - \text{MAE}_{\text{full}}$:
+
+$$w_i = \frac{\Delta r_i + \Delta \text{MAE}_i}{\sum_{j=1}^{7}(\Delta r_j + \Delta \text{MAE}_j)}$$
+
+Using the empirically derived weights from Equation (4), the composite score is:
 
 $$\text{PatentScore} = 0.166\,M_{CS} + 0.171\,M_{CP} + 0.167\,M_{AB} + 0.163\,M_{ER} + 0.159\,M_{VU} + 0.173\,M_{AS} + 0.001\,M_{BS}$$
 
-> **Reference-free evaluation.** When human-authored reference claims are not supplied (such as when scoring `data/PatentScore.csv` directly), `PatentScoreEvaluator` automatically omits $M_{BS}$ and proportionally renormalizes the six structural and legal weights ($0.999 \to 1.000$).
+---
 
-## Benchmark Results (EMNLP 2025)
+## Main results
 
-### Alignment with Expert Ratings (Table 3)
+All headline numbers below reproduce the published **EMNLP 2025** results on the
+400-claim HUPD benchmark (IPC Sections A and G) annotated by one patent law
+expert and two engineering / computer science researchers.
 
-Evaluated on 400 Claim 1 items sampled from HUPD (2016–2017, IPC Sections A and G) and annotated independently by three domain experts (one patent law specialist and two electrical engineering / computer science researchers).
+<table>
+<tr>
+<td width="25%" align="center">
+<strong>Pearson correlation (<em>r</em>)</strong><br>
+<code>0.819</code><br>
+<sub>vs. -0.161 BERTScore</sub>
+</td>
+<td width="25%" align="center">
+<strong>Rank correlation (&rho; / &tau;)</strong><br>
+<code>0.813 / 0.665</code><br>
+<sub>Spearman &rho; / Kendall &tau;</sub>
+</td>
+<td width="25%" align="center">
+<strong>Mean absolute error</strong><br>
+<code>0.568</code><br>
+<sub>vs. 2.499 ROUGE-L</sub>
+</td>
+<td width="25%" align="center">
+<strong>Cross-model <em>r</em></strong><br>
+<code>0.745 / 0.731</code><br>
+<sub>Claude-3.5-Haiku / Gemini-1.5-Flash</sub>
+</td>
+</tr>
+</table>
+
+### Alignment with expert annotations (Table 3)
 
 | Metric | Pearson $r$ | Spearman $\rho$ | Kendall $\tau$ | MAE |
-| :--- | ---: | ---: | ---: | ---: |
+|:--|--:|--:|--:|--:|
 | **PatentScore (Weighted)** | **0.819** | **0.813** | **0.665** | **0.568** |
 | PatentScore Avg. (Equal Weights) | 0.818 | 0.793 | 0.551 | 0.568 |
 | GPTScore | 0.013 | -0.004 | -0.003 | 1.408 |
@@ -57,12 +151,10 @@ Evaluated on 400 Claim 1 items sampled from HUPD (2016–2017, IPC Sections A an
 | ROUGE-L | -0.159 | -0.112 | -0.080 | 2.499 |
 | BERTScore | -0.161 | -0.163 | -0.130 | 1.975 |
 
-Under identical evaluation conditions across alternative LLM backbones on the 400-claim benchmark, PatentScore achieves Pearson $r = 0.745$ with `Claude-3.5-Haiku` and $r = 0.731$ with `Gemini-1.5-Flash` (Section 5.1).
-
-### Ablation Study (Table 4)
+### Leave-one-component-out ablation study (Table 4)
 
 | Model | Pearson $r$ | MAE | Perf. Drop (%) | Derived Weight |
-| :--- | ---: | ---: | :---: | ---: |
+|:--|--:|--:|:--:|--:|
 | Baseline (equal weights) | 0.818 | 0.568 | - | 1.000 |
 | $- M_{CS}$ (Claim Structure) | 0.735 | 0.675 | 10.1 (18.8) | 0.166 |
 | $- M_{CP}$ (Claim Punctuation) | 0.723 | 0.667 | 11.6 (17.4) | 0.171 |
@@ -72,9 +164,27 @@ Under identical evaluation conditions across alternative LLM backbones on the 40
 | $- M_{AS}$ (Ambiguous Scope) | 0.729 | 0.677 | 10.9 (19.2) | 0.173 |
 | $- M_{BS}$ (Semantic / BERTScore) | 0.817 | 0.569 | 0.1 (0.2) | 0.001 |
 
-*Values in parentheses report the percentage increase in MAE when each component is removed.*
+<sub>Values in parentheses report the percentage increase in MAE when the corresponding component is removed.</sub>
 
-## Installation
+<details>
+<summary><strong>Example benchmark entry (Table 2)</strong></summary>
+
+<br>
+
+| Field | Content |
+|:--|:--|
+| **Patent Number** | `US20170123456` |
+| **Gold-Claim** | A method for processing biometric data, comprising: receiving sensor data; extracting features; and authenticating a user. |
+| **LLM-Claim** | A method for biometric processing, comprising: obtaining sensor data; processing features; and performing authentication. |
+| **Expert Scores** | `E1: 3.0`, `E2: 4.0`, `E3: 3.0` (**Mean: 3.33**) |
+
+</details>
+
+---
+
+## Quick start
+
+### Installation
 
 ```bash
 git clone https://github.com/Yongmin-Yoo/PatentScore.git
@@ -82,29 +192,21 @@ cd PatentScore
 pip install -e ".[openai]"
 ```
 
-Optional extras can be installed according to your backend and benchmarking needs:
+Install optional extras as needed:
 
 ```bash
-pip install -e ".[openai,semantic,baselines]"   # OpenAI + BERTScore + BLEU/ROUGE/Cosine
-pip install -e ".[anthropic,gemini]"            # Additional LLM providers
-pip install -e ".[all,dev]"                     # Full installation with pytest
+pip install -e ".[openai,semantic,baselines]"   # OpenAI + BERTScore + BLEU / ROUGE / Cosine
+pip install -e ".[anthropic,gemini]"            # Anthropic Claude and Google Gemini backends
+pip install -e ".[all,dev]"                     # Full suite with pytest
 ```
 
-Alternatively, install directly from `requirements.txt`:
+Export the API key for your selected evaluator provider:
 
 ```bash
-pip install -r requirements.txt
-```
-
-Set the API key for your chosen evaluator backend:
-
-```bash
-export OPENAI_API_KEY="sk-..."        # OpenAI (default: gpt-4o-mini)
+export OPENAI_API_KEY="sk-..."        # Primary evaluator (gpt-4o-mini)
 export ANTHROPIC_API_KEY="sk-ant-..." # Optional: Anthropic Claude
 export GEMINI_API_KEY="..."           # Optional: Google Gemini
 ```
-
-## Quick Start
 
 ### Python API
 
@@ -112,26 +214,18 @@ export GEMINI_API_KEY="..."           # Optional: Google Gemini
 from patentscore import EvaluationConfig, OpenAIBackend, PatentScoreEvaluator
 
 backend = OpenAIBackend(model="gpt-4o-mini")
-config = EvaluationConfig(
-    n_runs=10,          # Paper protocol: 10 independent runs per LLM metric
-    temperature=0.7,
-    max_workers=4,
-)
+config = EvaluationConfig(n_runs=10, temperature=0.7, max_workers=4)
 evaluator = PatentScoreEvaluator(backend=backend, config=config)
 
-candidate_claim = (
-    "1. A method for biometric processing, comprising: obtaining sensor data; "
-    "processing features; and performing authentication."
-)
-reference_claim = (
-    "1. A method for processing biometric data, comprising: receiving sensor data; "
-    "extracting features; and authenticating a user."
-)
-
-# Full 7-component evaluation (includes rescaled BERTScore M_BS)
 result = evaluator.evaluate_claim(
-    claim=candidate_claim,
-    reference_claim=reference_claim,
+    claim=(
+        "1. A method for biometric processing, comprising: obtaining sensor data; "
+        "processing features; and performing authentication."
+    ),
+    reference_claim=(
+        "1. A method for processing biometric data, comprising: receiving sensor data; "
+        "extracting features; and authenticating a user."
+    ),
     claim_id="US20170123456",
 )
 
@@ -140,42 +234,33 @@ print(f"PatentScore Avg.: {result.patent_score_avg:.3f}")
 print("Components      :", {k: round(v, 3) for k, v in result.component_scores.items()})
 ```
 
-Any OpenAI-compatible local server (such as vLLM or Ollama) works by passing `base_url`:
+OpenAI-compatible local servers (vLLM, Ollama, LiteLLM) and custom Python
+callables are supported directly:
 
 ```python
-backend = OpenAIBackend(model="Qwen/Qwen2.5-7B-Instruct", base_url="http://localhost:8000/v1")
+from patentscore import CallableBackend, OpenAIBackend
+
+# Local vLLM / Ollama server
+local_backend = OpenAIBackend(
+    model="Qwen/Qwen2.5-7B-Instruct",
+    base_url="http://localhost:8000/v1",
+)
+
+# Custom Python function or HuggingFace pipeline
+custom_backend = CallableBackend(lambda prompt: my_generate(prompt), model="custom-llm")
 ```
 
-For custom HuggingFace pipelines or offline experiments, wrap any Python function with `CallableBackend`:
+---
 
-```python
-from patentscore import CallableBackend
-backend = CallableBackend(lambda prompt: my_model_generate(prompt), model="my-local-llm")
-```
+## Reproducing experiments
 
-### Command-Line Interface & Scripts
-
-Inspect the released benchmark dataset and expert score statistics:
+### Representative entry points
 
 ```bash
+# 1. Inspect the 400-claim benchmark and compute expert statistics
 python scripts/inspect_dataset.py --dataset data/PatentScore.csv
-# or via installed CLI:
-patentscore dataset-stats --dataset data/PatentScore.csv
-```
 
-Evaluate a single claim from the command line:
-
-```bash
-patentscore evaluate \
-  --provider openai \
-  --model gpt-4o-mini \
-  --n-runs 10 \
-  --claim "1. A device for processing data, comprising: a memory configured to store data; a processor coupled to the memory; and an interface connected to the processor."
-```
-
-Run dataset-scale evaluation with JSONL checkpoint/resume (safe to interrupt and restart without repeating finished claims):
-
-```bash
+# 2. Evaluate all 400 claims with JSONL checkpointing and automatic resume
 python scripts/evaluate_dataset.py \
   --input data/PatentScore.csv \
   --provider openai \
@@ -184,20 +269,14 @@ python scripts/evaluate_dataset.py \
   --include-raw-runs \
   --output outputs/patentscore_gpt4omini.jsonl \
   --summary-csv outputs/patentscore_gpt4omini.csv
-```
 
-Reproduce the leave-one-component-out ablation table and Equation (2) weight derivation on any saved run:
-
-```bash
+# 3. Reproduce Table 4 leave-one-component-out ablation and Eq. (2) weights
 python scripts/run_ablation.py \
   --scores outputs/patentscore_gpt4omini.jsonl \
   --dataset data/PatentScore.csv \
   --output-json outputs/ablation_weights.json
-```
 
-Benchmark conventional NLG baselines (BLEU, ROUGE-L, TF-IDF Cosine Similarity, BERTScore) when gold reference claims are present in your CSV:
-
-```bash
+# 4. Benchmark NLG baselines (requires a CSV containing reference claims)
 python scripts/evaluate_baselines.py \
   --input path/to/claim_pairs.csv \
   --claim-col "GPT-4 generated claims" \
@@ -205,65 +284,100 @@ python scripts/evaluate_baselines.py \
   --expert-col "Expert's mean score"
 ```
 
-Draft a Claim 1 from patent metadata using the Appendix B prompt:
+The installed `patentscore` CLI exposes the same workflows plus Claim 1 drafting
+via the Appendix B prompt:
 
 ```bash
-patentscore generate \
-  --provider openai \
-  --model gpt-4o-mini \
-  --title "Multiple component headgear system" \
-  --abstract "..." \
-  --description "..."
+patentscore evaluate --claim "1. A device comprising: a memory; and a processor coupled to the memory."
+patentscore generate --title "..." --abstract "..." --description "..."
+patentscore dataset-stats --dataset data/PatentScore.csv
 ```
 
-## Dataset
+> [!NOTE]
+> `evaluate_dataset.py` flushes each completed claim to `--output` (JSONL)
+> immediately and skips completed `claim_id` entries when rerun. Passing
+> `--include-raw-runs` preserves all ten raw CoT outputs, parsed run scores,
+> token counts, and finish reasons for zero-cost offline reanalysis.
 
-The released benchmark file [`data/PatentScore.csv`](data/PatentScore.csv) contains **400 LLM-generated Claim 1 texts** (sourced from HUPD patents filed in 2016–2017 across IPC Sections A and G) together with blind 5-point Likert ratings from three domain experts (`Rating by Expert 1`, `Rating by Expert 2`, `Rating by Expert 3`) and their mean (`Expert's mean score`).
+### Offline verification
 
-See [`data/README.md`](data/README.md) for the complete dataset card, schema specification, and empirical summary statistics.
-
-## Repository Structure
-
-```text
-PatentScore/
-├── data/
-│   ├── PatentScore.csv          # 400 LLM-generated Claim 1 texts with 3 expert ratings
-│   └── README.md                # Dataset card, schema, and summary statistics
-├── patentscore/
-│   ├── __init__.py              # Public package exports
-│   ├── config.py                # 7 metric definitions, Eq. (4) weights, EvaluationConfig
-│   ├── prompts.py               # Verbatim Appendix A.1.1-A.1.6 and Appendix B prompts
-│   ├── parser.py                # Robust [1, 5] score extraction from LLM outputs
-│   ├── backends.py              # OpenAI, Anthropic, Gemini, and Callable LLM backends
-│   ├── semantic.py              # BERTScore computation and [0, 1] -> [1, 5] rescaling
-│   ├── evaluator.py             # Multi-run PatentScoreEvaluator with JSONL checkpoint/resume
-│   ├── analysis.py              # Alignment (r, rho, tau, MAE), IRR, and Eq. (1-2) ablation
-│   ├── baselines.py             # BLEU, ROUGE-L, Cosine Similarity, and BERTScore baselines
-│   └── cli.py                   # `patentscore` CLI entrypoint
-├── scripts/
-│   ├── evaluate_dataset.py      # Batch dataset evaluation with checkpoint/resume
-│   ├── run_ablation.py          # Leave-one-component-out ablation and weight derivation
-│   ├── evaluate_baselines.py    # Comparative NLG baseline benchmarking
-│   └── inspect_dataset.py       # Dataset integrity and inter-rater reliability audit
-├── tests/
-│   └── test_patentscore.py      # Offline unit and integration tests (no API key required)
-├── pyproject.toml               # Package metadata and CLI entrypoint configuration
-├── requirements.txt             # Python dependencies
-├── LICENSE                      # MIT License
-└── README.md
-```
-
-## Testing
-
-All core logic (prompt construction, score parsing, Equation 4 aggregation, retry and JSONL resume mechanics, statistical alignment, inter-rater reliability, ablation weight derivation, offline baseline metrics, and dataset integrity) can be verified locally without API keys:
+Run the full unit and integration test suite locally without API keys:
 
 ```bash
 pytest -v
 ```
 
+---
+
+## Benchmark dataset
+
+| Property | Value |
+|:--|:--|
+| **File** | [`data/PatentScore.csv`](data/PatentScore.csv) |
+| **Source** | Harvard USPTO Patent Dataset (HUPD; 2016–2017 filings) |
+| **Domain coverage** | 400 Claim 1 items (200 IPC Section A + 200 IPC Section G) |
+| **Annotations** | 3 blind domain experts (`1`–`5` Likert scale) + mean score |
+| **Claim length** | Mean `151.7` words (median `128`, range `13`–`962`) |
+| **Expert mean score** | Mean `3.225` (std `0.426`, range `2.333`–`4.000`) |
+
+For the complete column schema, per-expert rating distributions, and dataset
+notes, see [`data/README.md`](data/README.md).
+
+---
+
+## Repository structure
+
+```text
+.
+├── data/
+│   ├── PatentScore.csv          400 LLM-generated Claim 1 items with expert ratings
+│   └── README.md                Dataset card, schema, and summary statistics
+├── patentscore/
+│   ├── __init__.py              Public package exports
+│   ├── config.py                7 metric definitions, Eq. (4) weights, EvaluationConfig
+│   ├── prompts.py               Verbatim Appendix A.1.1-A.1.6 and Appendix B prompts
+│   ├── parser.py                Robust [1, 5] score parser for CoT and JSON outputs
+│   ├── backends.py              OpenAI, Anthropic, Gemini, and Callable LLM backends
+│   ├── semantic.py              BERTScore F1 scorer with [0, 1] -> [1, 5] rescaling
+│   ├── evaluator.py             Multi-run evaluator with JSONL checkpoint and resume
+│   ├── analysis.py              Alignment (r, rho, tau, MAE), IRR, and Eq. (1-2) ablation
+│   ├── baselines.py             BLEU, ROUGE-L, Cosine Similarity, and BERTScore baselines
+│   └── cli.py                   patentscore command-line interface
+├── scripts/
+│   ├── evaluate_dataset.py      End-to-end batch evaluation with checkpointing
+│   ├── run_ablation.py          Table 4 leave-one-out ablation and weight derivation
+│   ├── evaluate_baselines.py    Table 3 conventional NLG baseline benchmarking
+│   └── inspect_dataset.py       Dataset audit and inter-rater reliability report
+├── tests/
+│   └── test_patentscore.py      Offline unit and integration test suite
+├── pyproject.toml               Package metadata and CLI entrypoint
+├── requirements.txt             Python dependencies
+├── LICENSE                      MIT License
+└── README.md                    Project overview
+```
+
+---
+
+## Limitations
+
+As discussed in the paper, PatentScore has several scope boundaries to keep in
+mind when deploying or extending the framework:
+
+- **Domain and time period**: The benchmark covers 400 USPTO applications from
+  2016–2017 in IPC Sections A and G.
+- **Intrinsic quality focus**: PatentScore evaluates structural, legal, and
+  semantic quality of Claim 1 itself rather than extrinsic patentability against
+  prior-art corpora.
+- **LLM evaluator variance**: Scores from hosted API models can vary slightly
+  across model snapshots; recording raw JSONL traces (`--include-raw-runs`) is
+  recommended for exact reproducibility.
+
+---
+
 ## Citation
 
-If you use PatentScore or the expert-annotated benchmark dataset in your research, please cite the EMNLP 2025 paper:
+If you use PatentScore or the expert-annotated benchmark in your research,
+please cite our EMNLP 2025 paper:
 
 ```bibtex
 @inproceedings{yoo-etal-2025-patentscore,
@@ -287,8 +401,29 @@ If you use PatentScore or the expert-annotated benchmark dataset in your researc
 }
 ```
 
-## License and Acknowledgments
+---
 
-The codebase in this repository is released under the [MIT License](LICENSE). Source patent texts used to construct the benchmark originate from the Harvard USPTO Patent Dataset (HUPD, CC BY 4.0).
+## License and acknowledgments
 
-This work was supported by the Australian Research Council (ARC) under projects LP230201022, DP240102050, and LE240100131.
+The source code in this repository is released under the [MIT License](LICENSE).
+Underlying patent application texts used to construct the benchmark originate
+from the Harvard USPTO Patent Dataset (HUPD, CC BY 4.0).
+
+This work was supported by the Australian Research Council (ARC) under projects
+LP230201022, DP240102050, and LE240100131.
+
+---
+
+<div align="center">
+
+**PatentScore · Multi-dimensional evaluation for LLM-generated patent claims**
+
+[ACL Anthology](https://aclanthology.org/2025.emnlp-main.1564/)
+&nbsp;•&nbsp;
+[arXiv](https://arxiv.org/abs/2505.19345)
+&nbsp;•&nbsp;
+[Dataset Card](data/README.md)
+&nbsp;•&nbsp;
+[MIT License](LICENSE)
+
+</div>
